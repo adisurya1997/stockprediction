@@ -468,7 +468,7 @@ def create_performance_metrics(data, symbol):
     st.plotly_chart(fig, use_container_width=True)
 
 def ollama_generate(prompt, model="llama3.2", stream=False):
-    url = "http://10.1.111.141:31001/api/generate"
+    url = "http://localhost:11434/api/generate"
     payload = {
         "model": model,
         "prompt": prompt,
@@ -647,7 +647,7 @@ def main():
     with col1:
         st.metric(
             label="💰 Current Price",
-            value=f"${latest_price:.2f}",
+            value=f"IDR{latest_price:.2f}",
             delta=f"{price_change:.2f} ({price_change_pct:+.2f}%)"
         )
 
